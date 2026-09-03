@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+
+# Forge development run directory
+run/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+eclipse/
+*.launch
+
+# Local dependency JARs and local Gradle overrides
+libs/
+gradle-local.properties
+
+# OS files
+.DS_Store
+Thumbs.db
