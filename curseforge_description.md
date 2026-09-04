@@ -9,7 +9,7 @@ DamageSource、causing entity 和 player 归属，使玩家的 Ars Nouveau 法�
 
 支持的法术类型包括普通直接伤害、闪电、尖牙和寒流冰刺。
 
-本模组不包含 KubeJS、`magic_damage` 倍率、服务器专用伤害标签或全局
+本模组不包含 KubeJS、服务器专用伤害标签或全局
 Entity Mixin。伤害倍率等自定义内容应由服务器自行配置。
 
 ## 支持版本
