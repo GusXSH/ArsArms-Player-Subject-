@@ -1,4 +1,4 @@
-package com.lastone.arsarmsreactivefix;
+package com.gusxsh.arsarmsplayersubject;
 
 import com.hollingsworth.arsnouveau.api.event.SpellDamageEvent;
 import com.hollingsworth.arsnouveau.api.perk.PerkAttributes;
@@ -22,14 +22,14 @@ import java.util.Deque;
 import java.util.UUID;
 
 @Mod.EventBusSubscriber(
-    modid = ArsArmsReactiveCasterFix.MOD_ID,
+    modid = ArsArmsPlayerSubject.MOD_ID,
     bus = Mod.EventBusSubscriber.Bus.FORGE
 )
-public final class ArsArmsSpellDamageEvents {
+public final class ArsArmsPlayerSubjectEvents {
     private static final ThreadLocal<Deque<LightningContext>> ACTIVE_LIGHTNING_CONTEXT =
         new ThreadLocal<>();
 
-    private ArsArmsSpellDamageEvents() {
+    private ArsArmsPlayerSubjectEvents() {
     }
 
     public static void replaceCasterModifiers(
@@ -62,7 +62,7 @@ public final class ArsArmsSpellDamageEvents {
     }
 
     public static ServerPlayer getShootingPlayer(LivingEntity caster, SpellContext spellContext) {
-        UUID shooterId = ArsArmsCastContext.getShooterId(spellContext);
+        UUID shooterId = ArsArmsPlayerSubjectContext.getShooterId(spellContext);
         if (shooterId == null || caster == null || caster.level().isClientSide()) {
             return null;
         }
@@ -72,7 +72,7 @@ public final class ArsArmsSpellDamageEvents {
     }
 
     public static ServerPlayer getActiveShooter(Level level) {
-        return getServerPlayer(level, ArsArmsCastContext.getActiveShooterId());
+        return getServerPlayer(level, ArsArmsPlayerSubjectContext.getActiveShooterId());
     }
 
     public static void beginLightningContext(LivingEntity caster, SpellContext spellContext) {
@@ -157,13 +157,13 @@ public final class ArsArmsSpellDamageEvents {
 
     public static void markReactive(Entity entity) {
         if (entity instanceof ReactiveSpellEntityMarker marker) {
-            marker.arsarmsFix$markReactive();
+            marker.playerSubject$markReactive();
         }
     }
 
     public static boolean isReactive(Entity entity) {
         return entity instanceof ReactiveSpellEntityMarker marker
-            && marker.arsarmsFix$isReactive();
+            && marker.playerSubject$isReactive();
     }
 
     private static ServerPlayer getServerPlayer(Level level, UUID playerId) {

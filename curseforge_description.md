@@ -1,4 +1,4 @@
-# ArsArms:Player Subject
+# ArsArms_Player_Subject
 
 这是一个 Forge 1.20.1 补丁模组，修复 ArsArms 的 Reactive 附魔在枪械命中后
 施放 Ars Nouveau 法术时真实玩家身份丢失的问题。

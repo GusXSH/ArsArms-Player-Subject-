@@ -1,11 +1,11 @@
-package com.lastone.arsarmsreactivefix.mixin;
+package com.gusxsh.arsarmsplayersubject.mixin;
 
 import com.hollingsworth.arsnouveau.api.spell.SpellContext;
 import com.hollingsworth.arsnouveau.api.spell.SpellResolver;
 import com.hollingsworth.arsnouveau.api.spell.SpellStats;
 import com.hollingsworth.arsnouveau.common.entity.LightningEntity;
 import com.hollingsworth.arsnouveau.common.spell.effect.EffectLightning;
-import com.lastone.arsarmsreactivefix.ArsArmsSpellDamageEvents;
+import com.gusxsh.arsarmsplayersubject.ArsArmsPlayerSubjectEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = EffectLightning.class, remap = false)
 public abstract class EffectLightningMixin {
     @Inject(method = "onResolve", at = @At("HEAD"), remap = false)
-    private void arsarmsFix$beginLightningContext(
+    private void playerSubject$beginLightningContext(
         HitResult hitResult,
         Level level,
         LivingEntity caster,
@@ -28,7 +28,7 @@ public abstract class EffectLightningMixin {
         SpellResolver resolver,
         CallbackInfo ci
     ) {
-        ArsArmsSpellDamageEvents.beginLightningContext(caster, spellContext);
+        ArsArmsPlayerSubjectEvents.beginLightningContext(caster, spellContext);
     }
 
     @Redirect(
@@ -40,19 +40,19 @@ public abstract class EffectLightningMixin {
         ),
         remap = false
     )
-    private void arsarmsFix$redirectLightningOwner(
+    private void playerSubject$redirectLightningOwner(
         LightningEntity lightning,
         ServerPlayer originalOwner
     ) {
-        ServerPlayer shooter = ArsArmsSpellDamageEvents.getActiveLightningShooter();
+        ServerPlayer shooter = ArsArmsPlayerSubjectEvents.getActiveLightningShooter();
         if (shooter != null) {
-            ArsArmsSpellDamageEvents.markReactive(lightning);
+            ArsArmsPlayerSubjectEvents.markReactive(lightning);
         }
         lightning.setCause(shooter == null ? originalOwner : shooter);
     }
 
     @Inject(method = "onResolve", at = @At("RETURN"), remap = false)
-    private void arsarmsFix$endLightningContext(
+    private void playerSubject$endLightningContext(
         HitResult hitResult,
         Level level,
         LivingEntity caster,
@@ -61,7 +61,7 @@ public abstract class EffectLightningMixin {
         SpellResolver resolver,
         CallbackInfo ci
     ) {
-        ArsArmsSpellDamageEvents.endLightningContext();
+        ArsArmsPlayerSubjectEvents.endLightningContext();
     }
 }
 

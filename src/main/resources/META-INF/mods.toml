@@ -4,36 +4,36 @@ license="MIT"
 issueTrackerURL=""
 
 [[mods]]
-modId="arsarms_reactive_caster_fix"
+modId="arsarms_player_subject"
 version="1.0.0"
-displayName="ArsArms:Player Subject"
+displayName="ArsArms_Player_Subject"
 authors="Gus_XSH"
 description='''
 Restores the real player's caster, damage source, and Ars Nouveau spell damage attribute for ArsArms reactive spells.
 '''
 
-[[dependencies.arsarms_reactive_caster_fix]]
+[[dependencies.arsarms_player_subject]]
 modId="forge"
 mandatory=true
 versionRange="[47.4.20,47.4.21)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.arsarms_reactive_caster_fix]]
+[[dependencies.arsarms_player_subject]]
 modId="ars_nouveau"
 mandatory=true
 versionRange="[4.12.7,4.12.8)"
 ordering="AFTER"
 side="BOTH"
 
-[[dependencies.arsarms_reactive_caster_fix]]
+[[dependencies.arsarms_player_subject]]
 modId="arsarms"
 mandatory=true
 versionRange="[3.0.4,3.0.5)"
 ordering="AFTER"
 side="BOTH"
 
-[[dependencies.arsarms_reactive_caster_fix]]
+[[dependencies.arsarms_player_subject]]
 modId="tacz"
 mandatory=true
 versionRange="[1.1.8,1.1.9)"

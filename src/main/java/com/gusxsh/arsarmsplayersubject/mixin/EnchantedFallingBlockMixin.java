@@ -1,8 +1,8 @@
-package com.lastone.arsarmsreactivefix.mixin;
+package com.gusxsh.arsarmsplayersubject.mixin;
 
 import com.hollingsworth.arsnouveau.common.entity.EnchantedFallingBlock;
 import com.hollingsworth.arsnouveau.common.entity.IceShardEntity;
-import com.lastone.arsarmsreactivefix.ArsArmsSpellDamageEvents;
+import com.gusxsh.arsarmsplayersubject.ArsArmsPlayerSubjectEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageSources;
 import net.minecraft.world.entity.Entity;
@@ -21,12 +21,12 @@ public abstract class EnchantedFallingBlockMixin {
             remap = true
         )
     )
-    private DamageSource arsarmsFix$useFrostDamageSource(
+    private DamageSource playerSubject$useFrostDamageSource(
         DamageSources damageSources,
         Entity directEntity,
         Entity causingEntity
     ) {
-        DamageSource frostSource = arsarmsFix$getIceShardFrostSource();
+        DamageSource frostSource = playerSubject$getIceShardFrostSource();
         return frostSource == null
             ? damageSources.thrown(directEntity, causingEntity)
             : frostSource;
@@ -40,22 +40,22 @@ public abstract class EnchantedFallingBlockMixin {
             remap = true
         )
     )
-    private DamageSource arsarmsFix$useFrostFallDamageSource(
+    private DamageSource playerSubject$useFrostFallDamageSource(
         DamageSources damageSources,
         Entity directEntity
     ) {
-        DamageSource frostSource = arsarmsFix$getIceShardFrostSource();
+        DamageSource frostSource = playerSubject$getIceShardFrostSource();
         return frostSource == null ? damageSources.fallingBlock(directEntity) : frostSource;
     }
 
-    private DamageSource arsarmsFix$getIceShardFrostSource() {
+    private DamageSource playerSubject$getIceShardFrostSource() {
         if (!((Object) this instanceof IceShardEntity shard)
-            || !ArsArmsSpellDamageEvents.isReactive(shard)
+            || !ArsArmsPlayerSubjectEvents.isReactive(shard)
             || !(shard.shooter instanceof ServerPlayer shooter)) {
             return null;
         }
 
-        return ArsArmsSpellDamageEvents.buildArsFrostSource(shooter.level(), shooter);
+        return ArsArmsPlayerSubjectEvents.buildArsFrostSource(shooter.level(), shooter);
     }
 }
 

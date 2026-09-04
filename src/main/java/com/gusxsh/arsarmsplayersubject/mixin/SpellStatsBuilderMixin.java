@@ -1,9 +1,9 @@
-package com.lastone.arsarmsreactivefix.mixin;
+package com.gusxsh.arsarmsplayersubject.mixin;
 
 import com.hollingsworth.arsnouveau.api.spell.AbstractSpellPart;
 import com.hollingsworth.arsnouveau.api.spell.SpellContext;
 import com.hollingsworth.arsnouveau.api.spell.SpellStats;
-import com.lastone.arsarmsreactivefix.ArsArmsSpellDamageEvents;
+import com.gusxsh.arsarmsplayersubject.ArsArmsPlayerSubjectEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
@@ -19,7 +19,7 @@ public abstract class SpellStatsBuilderMixin {
         at = @At("HEAD"),
         remap = false
     )
-    private void arsarmsFix$replaceCasterModifiers(
+    private void playerSubject$replaceCasterModifiers(
         AbstractSpellPart spellPart,
         HitResult hitResult,
         Level level,
@@ -27,7 +27,7 @@ public abstract class SpellStatsBuilderMixin {
         SpellContext spellContext,
         CallbackInfoReturnable<SpellStats> cir
     ) {
-        ArsArmsSpellDamageEvents.replaceCasterModifiers(
+        ArsArmsPlayerSubjectEvents.replaceCasterModifiers(
             (SpellStats.Builder) (Object) this,
             caster,
             spellContext

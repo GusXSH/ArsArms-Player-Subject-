@@ -1,4 +1,4 @@
-package com.lastone.arsarmsreactivefix;
+package com.gusxsh.arsarmsplayersubject;
 
 import com.hollingsworth.arsnouveau.api.spell.SpellContext;
 import net.minecraft.nbt.CompoundTag;
@@ -8,13 +8,13 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.UUID;
 
-public final class ArsArmsCastContext {
+public final class ArsArmsPlayerSubjectContext {
     public static final String SHOOTER_UUID_TAG =
-        "arsar_ms_reactive_caster_fix.shooter_uuid";
+        "arsarms_player_subject.shooter_uuid";
     private static final UUID EMPTY_FRAME = new UUID(0L, 0L);
     private static final ThreadLocal<Deque<UUID>> ACTIVE_SHOOTERS = new ThreadLocal<>();
 
-    private ArsArmsCastContext() {
+    private ArsArmsPlayerSubjectContext() {
     }
 
     public static UUID getActiveShooterId() {

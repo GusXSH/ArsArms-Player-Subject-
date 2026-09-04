@@ -1,8 +1,8 @@
-package com.lastone.arsarmsreactivefix.mixin;
+package com.gusxsh.arsarmsplayersubject.mixin;
 
 import com.hollingsworth.arsnouveau.common.entity.LightningEntity;
-import com.lastone.arsarmsreactivefix.ArsArmsSpellDamageEvents;
-import com.lastone.arsarmsreactivefix.ReactiveSpellEntityMarker;
+import com.gusxsh.arsarmsplayersubject.ArsArmsPlayerSubjectEvents;
+import com.gusxsh.arsarmsplayersubject.ReactiveSpellEntityMarker;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -19,19 +19,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = LightningEntity.class, remap = false)
 public abstract class LightningEntityMixin implements ReactiveSpellEntityMarker {
     @Unique
-    private boolean arsarmsFix$reactive;
+    private boolean playerSubject$reactive;
 
     @Shadow(remap = false)
     private ServerPlayer caster;
 
     @Override
-    public void arsarmsFix$markReactive() {
-        this.arsarmsFix$reactive = true;
+    public void playerSubject$markReactive() {
+        this.playerSubject$reactive = true;
     }
 
     @Override
-    public boolean arsarmsFix$isReactive() {
-        return this.arsarmsFix$reactive;
+    public boolean playerSubject$isReactive() {
+        return this.playerSubject$reactive;
     }
 
     @Inject(
@@ -40,14 +40,14 @@ public abstract class LightningEntityMixin implements ReactiveSpellEntityMarker 
         cancellable = true,
         remap = false
     )
-    private void arsarmsFix$addShooterSpellDamage(
+    private void playerSubject$addShooterSpellDamage(
         Entity target,
         CallbackInfoReturnable<Float> cir
     ) {
-        if (this.caster != null && this.arsarmsFix$reactive) {
+        if (this.caster != null && this.playerSubject$reactive) {
             cir.setReturnValue(
                 cir.getReturnValueF()
-                    + ArsArmsSpellDamageEvents.getSpellDamageBonus(this.caster)
+                    + ArsArmsPlayerSubjectEvents.getSpellDamageBonus(this.caster)
             );
         }
     }
@@ -60,17 +60,17 @@ public abstract class LightningEntityMixin implements ReactiveSpellEntityMarker 
             remap = true
         )
     )
-    private void arsarmsFix$useArsSpellDamageSource(
+    private void playerSubject$useArsSpellDamageSource(
         Entity target,
         ServerLevel level,
         LightningBolt lightning
     ) {
-        if (!this.arsarmsFix$reactive) {
+        if (!this.playerSubject$reactive) {
             target.thunderHit(level, lightning);
             return;
         }
 
-        DamageSource spellSource = ArsArmsSpellDamageEvents.buildArsSpellSource(
+        DamageSource spellSource = ArsArmsPlayerSubjectEvents.buildArsSpellSource(
             level,
             this.caster
         );

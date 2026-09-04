@@ -1,9 +1,9 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.lastone.arsarmsreactivefix.mixin",
+  "package": "com.gusxsh.arsarmsplayersubject.mixin",
   "compatibilityLevel": "JAVA_17",
-  "refmap": "arsarms_reactive_caster_fix.refmap.json",
+  "refmap": "arsarms_player_subject.refmap.json",
   "mixins": [
     "ArsArmsBulletEventsMixin",
     "ReactiveCasterMixin",

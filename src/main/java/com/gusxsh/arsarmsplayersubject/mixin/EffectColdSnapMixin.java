@@ -1,11 +1,11 @@
-package com.lastone.arsarmsreactivefix.mixin;
+package com.gusxsh.arsarmsplayersubject.mixin;
 
 import com.hollingsworth.arsnouveau.api.spell.SpellContext;
 import com.hollingsworth.arsnouveau.api.spell.SpellResolver;
 import com.hollingsworth.arsnouveau.api.spell.SpellStats;
 import com.hollingsworth.arsnouveau.common.entity.IceShardEntity;
 import com.hollingsworth.arsnouveau.common.spell.effect.EffectColdSnap;
-import com.lastone.arsarmsreactivefix.ArsArmsSpellDamageEvents;
+import com.gusxsh.arsarmsplayersubject.ArsArmsPlayerSubjectEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -26,7 +26,7 @@ public abstract class EffectColdSnapMixin {
             remap = false
         )
     )
-    private boolean arsarmsFix$prepareAndSpawnIceShard(
+    private boolean playerSubject$prepareAndSpawnIceShard(
         Level level,
         Entity entity,
         Level originalLevel,
@@ -39,15 +39,15 @@ public abstract class EffectColdSnapMixin {
         LivingEntity caster
     ) {
         if (entity instanceof IceShardEntity shard) {
-            ServerPlayer player = ArsArmsSpellDamageEvents.getShootingPlayer(
+            ServerPlayer player = ArsArmsPlayerSubjectEvents.getShootingPlayer(
                 caster,
                 spellContext
             );
 
             if (player != null) {
-                ArsArmsSpellDamageEvents.markReactive(shard);
+                ArsArmsPlayerSubjectEvents.markReactive(shard);
                 shard.shooter = player;
-                shard.baseDamage += ArsArmsSpellDamageEvents.getSpellDamageBonus(player);
+                shard.baseDamage += ArsArmsPlayerSubjectEvents.getSpellDamageBonus(player);
             }
         }
 

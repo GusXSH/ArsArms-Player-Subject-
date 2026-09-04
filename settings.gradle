@@ -6,4 +6,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'arsarms_reactive_caster_fix'
+rootProject.name = 'arsarms_player_subject'

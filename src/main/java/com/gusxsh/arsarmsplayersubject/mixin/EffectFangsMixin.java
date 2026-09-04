@@ -1,7 +1,7 @@
-package com.lastone.arsarmsreactivefix.mixin;
+package com.gusxsh.arsarmsplayersubject.mixin;
 
 import com.hollingsworth.arsnouveau.common.entity.EntityEvokerFangs;
-import com.lastone.arsarmsreactivefix.ArsArmsSpellDamageEvents;
+import com.gusxsh.arsarmsplayersubject.ArsArmsPlayerSubjectEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -21,7 +21,7 @@ public abstract class EffectFangsMixin {
         at = @At("RETURN"),
         remap = false
     )
-    private void arsarmsFix$bridgeFangCaster(
+    private void playerSubject$bridgeFangCaster(
         Level level,
         double x,
         double y,
@@ -36,12 +36,12 @@ public abstract class EffectFangsMixin {
             return;
         }
 
-        ServerPlayer shooter = ArsArmsSpellDamageEvents.getActiveShooter(level);
+        ServerPlayer shooter = ArsArmsPlayerSubjectEvents.getActiveShooter(level);
         if (shooter != null) {
             EntityEvokerFangs fangs = (EntityEvokerFangs) (Object) this;
-            ArsArmsSpellDamageEvents.markReactive(fangs);
+            ArsArmsPlayerSubjectEvents.markReactive(fangs);
             fangs.setOwner(shooter);
-            this.damage += ArsArmsSpellDamageEvents.getSpellDamageBonus(shooter);
+            this.damage += ArsArmsPlayerSubjectEvents.getSpellDamageBonus(shooter);
             return;
         }
     }

@@ -1,6 +1,6 @@
-package com.lastone.arsarmsreactivefix.mixin;
+package com.gusxsh.arsarmsplayersubject.mixin;
 
-import com.lastone.arsarmsreactivefix.ArsArmsCastContext;
+import com.gusxsh.arsarmsplayersubject.ArsArmsPlayerSubjectContext;
 import com.mumu17.arsarms.event.ArsArmsBulletEvents;
 import com.tacz.guns.api.event.common.EntityHurtByGunEvent;
 import com.tacz.guns.api.event.server.AmmoHitBlockEvent;
@@ -14,40 +14,40 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = ArsArmsBulletEvents.class, remap = false)
 public abstract class ArsArmsBulletEventsMixin {
     @Inject(method = "onEntityHurtPre", at = @At("HEAD"), remap = false)
-    private static void arsarmsFix$beginEntityHit(
+    private static void playerSubject$beginEntityHit(
         EntityHurtByGunEvent.Pre event,
         CallbackInfo ci
     ) {
-        ArsArmsCastContext.beginActiveShooter(
+        ArsArmsPlayerSubjectContext.beginActiveShooter(
             event.getAttacker() instanceof Player player ? player : null
         );
     }
 
     @Inject(method = "onEntityHurtPre", at = @At("RETURN"), remap = false)
-    private static void arsarmsFix$endEntityHit(
+    private static void playerSubject$endEntityHit(
         EntityHurtByGunEvent.Pre event,
         CallbackInfo ci
     ) {
-        ArsArmsCastContext.endActiveShooter();
+        ArsArmsPlayerSubjectContext.endActiveShooter();
     }
 
     @Inject(method = "onAmmoHitBlock", at = @At("HEAD"), remap = false)
-    private static void arsarmsFix$beginBlockHit(
+    private static void playerSubject$beginBlockHit(
         AmmoHitBlockEvent event,
         CallbackInfo ci
     ) {
         Entity owner = event.getAmmo().getOwner();
-        ArsArmsCastContext.beginActiveShooter(
+        ArsArmsPlayerSubjectContext.beginActiveShooter(
             owner instanceof Player player ? player : null
         );
     }
 
     @Inject(method = "onAmmoHitBlock", at = @At("RETURN"), remap = false)
-    private static void arsarmsFix$endBlockHit(
+    private static void playerSubject$endBlockHit(
         AmmoHitBlockEvent event,
         CallbackInfo ci
     ) {
-        ArsArmsCastContext.endActiveShooter();
+        ArsArmsPlayerSubjectContext.endActiveShooter();
     }
 }
 

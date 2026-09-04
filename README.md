@@ -1,4 +1,4 @@
-# ArsArms:Player Subject
+# ArsArms_Player_Subject
 
 这是一个适用于 Forge 1.20.1 的补丁模组，用于修复 ArsArms 的 Reactive
 附魔在枪械命中后施放 Ars Nouveau 法术时，真实玩家身份丢失的问题。
@@ -161,7 +161,7 @@ Java 端在法术计算和延迟实体生成期间恢复施法者，不是 KubeJ
 该内部标记的完整名称为：
 
 ```text
-arsar_ms_reactive_caster_fix.shooter_uuid
+arsarms_player_subject.shooter_uuid
 ```
 
 在 KubeJS 中，推荐直接结合以下条件：
@@ -262,7 +262,7 @@ Reactive 法术创建伤害来源时写入可供 KubeJS 读取的标记；当前
 构建产物位于：
 
 ```text
-build/libs/arsarms_reactive_caster_fix-1.0.0.jar
+build/libs/arsarms_player_subject-1.0.0.jar
 ```
 
 ## 许可证
