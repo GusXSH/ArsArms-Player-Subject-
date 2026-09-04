@@ -14,11 +14,24 @@ Entity Mixin。伤害倍率等自定义内容应由服务器自行配置。
 
 ## 支持版本
 
-- Minecraft 1.20.1
+Minecraft 版本固定为 1.20.1。模组的依赖版本范围允许以下系列尝试加载：
+
+- Forge 47.x
+- Ars Nouveau 4.12.x
+- ArsArms 3.0.x
+- TACZ 1.1.x
+- Curios 5.14.1
+
+已完成完整构建验证的版本组合为：
+
 - Forge 47.4.20
 - Ars Nouveau 4.12.7
 - ArsArms 3.0.4
 - TACZ 1.1.8
 - Curios 5.14.1
+
+其他小版本仅代表可能适用，并不等于已经完成启动和游戏内功能验证。
+如果某个小版本修改了相关类或方法的内部实现，可能出现 Mixin 注入失败
+或功能异常。
 
 作者：Gus_XSH

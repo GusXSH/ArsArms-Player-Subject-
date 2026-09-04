@@ -15,27 +15,27 @@ Restores the real player's caster, damage source, and Ars Nouveau spell damage a
 [[dependencies.arsarms_player_subject]]
 modId="forge"
 mandatory=true
-versionRange="[47.4.20,47.4.21)"
+versionRange="[47,48)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.arsarms_player_subject]]
 modId="ars_nouveau"
 mandatory=true
-versionRange="[4.12.7,4.12.8)"
+versionRange="[4.12,4.13)"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies.arsarms_player_subject]]
 modId="arsarms"
 mandatory=true
-versionRange="[3.0.4,3.0.5)"
+versionRange="[3.0,3.1)"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies.arsarms_player_subject]]
 modId="tacz"
 mandatory=true
-versionRange="[1.1.8,1.1.9)"
+versionRange="[1.1,1.2)"
 ordering="AFTER"
 side="BOTH"
