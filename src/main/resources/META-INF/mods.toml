@@ -5,7 +5,7 @@ issueTrackerURL=""
 
 [[mods]]
 modId="arsarms_player_subject"
-version="1.0.0"
+version="1.0.1"
 displayName="ArsArms_Player_Subject"
 authors="Gus_XSH"
 description='''
@@ -36,6 +36,6 @@ side="BOTH"
 [[dependencies.arsarms_player_subject]]
 modId="tacz"
 mandatory=true
-versionRange="[1.1,1.2)"
+versionRange="[1.2,1.3)"
 ordering="AFTER"
 side="BOTH"
